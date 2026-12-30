@@ -1,6 +1,6 @@
 # RunPod render pod image: the open-source toolchain from runpod-bench/pod_setup.sh, prebuilt.
 # Contains no scenes, models, keys or app assets; those are uploaded at runtime over SSH.
-FROM nvidia/cuda:12.4.1-base-ubuntu22.04
+FROM nvcr.io/nvidia/cuda:12.4.1-base-ubuntu22.04
 
 ENV DEBIAN_FRONTEND=noninteractive \
     NVIDIA_DRIVER_CAPABILITIES=all \
