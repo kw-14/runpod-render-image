@@ -3,8 +3,7 @@
 FROM nvcr.io/nvidia/cuda:12.4.1-base-ubuntu22.04
 
 ENV DEBIAN_FRONTEND=noninteractive \
-    NVIDIA_DRIVER_CAPABILITIES=all \
-    PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
+    NVIDIA_DRIVER_CAPABILITIES=all
 
 RUN apt-get update -qq \
  && apt-get install -y -qq --no-install-recommends ffmpeg curl ca-certificates gnupg openssh-server \
@@ -18,7 +17,7 @@ RUN apt-get update -qq \
  && npx playwright-core install --only-shell chromium \
  && npm cache clean --force \
  && apt-get purge -y -qq gnupg && apt-get autoremove -y -qq \
- && rm -rf /var/lib/apt/lists/* /tmp/* /root/.npm \
+ && rm -rf /var/lib/apt/lists/* /tmp/* /root/.npm && ls /root/.cache/ms-playwright \
  && sed -i 's/^#\?PermitRootLogin.*/PermitRootLogin prohibit-password/; s/^#\?PasswordAuthentication.*/PasswordAuthentication no/' /etc/ssh/sshd_config \
  && rm -f /etc/ssh/ssh_host_*
 
