@@ -6,10 +6,10 @@ env:
 phases:
   pre_build:
     commands:
-      - git clone --depth 1 https://github.com/kw-14/runpod-render-image src && cd src && git rev-parse --short HEAD > /tmp/sha
+      - git clone --depth 1 https://github.com/kw-14/runpod-render-image /tmp/src && git -C /tmp/src rev-parse --short HEAD > /tmp/sha
       - aws ecr-public get-login-password --region us-east-1 | docker login --username AWS --password-stdin public.ecr.aws
   build:
     commands:
-      - cd src && docker build -t $REPO_URI:latest -t $REPO_URI:$(cat /tmp/sha) .
+      - docker build -t $REPO_URI:latest -t $REPO_URI:$(cat /tmp/sha) /tmp/src
       - docker push $REPO_URI:latest && docker push $REPO_URI:$(cat /tmp/sha)
       - docker image ls $REPO_URI
